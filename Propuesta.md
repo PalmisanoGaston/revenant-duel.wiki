@@ -1,18 +1,19 @@
 
-# Propuesta del proyecto: Revenant Duel.
+# Propuesta del proyecto: Revenant Duel
 
-# Tabla de Contenidos
-1 Introducción  
-1.1 Objetivo  
-1.2 Alcance  
-   - Alcance ideal  
-2 Descripción de la propuesta  
-   - Apartado de investigación y desarrollo  
-   - Apartado de diseño del juego (game design)  
-     - Jugabilidad y mecánicas  
-     - Combate  
-     - Narrativa (ideal)  
-3 Aportes  
+## Tabla de Contenidos
+1. [Introducción](#introducción)  
+   1.1 [Objetivo](#objetivo)  
+   1.2 [Alcance](#alcance)  
+       - [Alcance ideal](#alcance)  
+2. [Descripción de la propuesta](#descripción-de-la-propuesta)  
+   - [Apartado de investigación y desarrollo](#apartado-de-investigación-y-desarrollo)  
+   - [Apartado de diseño del juego (game design)](#apartado-de-diseño-del-juego-game-design)  
+     - [Jugabilidad y mecánicas](#jugabilidad-y-mecánicas)  
+     - [Combate](#combate)  
+     - [Narrativa (ideal)](#narrativa-ideal)  
+3. [Aportes](#aportes)
+
 
 ---
 
