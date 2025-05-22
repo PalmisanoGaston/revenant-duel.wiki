@@ -129,8 +129,10 @@ Se abordará primero realizando la respectiva investigación de cada uno de los 
 ---
 
 ### Captura de Pantalla del juego *The Dark Queen of Mortholme*
+![image](https://github.com/user-attachments/assets/5729ec87-d2b7-4dcd-be99-753a1a742ca1)
 
 ### Captura de Pantalla del juego *The Dark Queen of Mortholme* (segunda fase)
+![image](https://github.com/user-attachments/assets/2d5b459a-13fd-4045-b574-fab9a98720b8)
 
 **A continuación, se deja un vídeo de referencia:**  
 Video de *The Dark Queen of Mortholme*: https://www.youtube.com/watch?v=rqnMW2b4tjQ (22 minutos)
