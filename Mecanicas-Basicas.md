@@ -1,72 +1,71 @@
-Sistema de Habilidades
-Prácticamente todas las cosas que pueden realizar los personajes se componen de habilidades que tienen distintas variantes, siendo saltos, ataques o la propia lógica de muerte del personaje. Las habilidades están inspiradas en los sistemas de movimientos de juegos de pelea (principalmente los juegos en 2D). En estos juegos, la gran mayoría de acciones que puede realizar un personaje se puede definir en 3 estados de fotogramas: inicio, activos y recuperación.
+# Sistema de Habilidades
 
-Fotogramas de inicio: Indican el inicio del movimiento.
+Prácticamente todas las acciones que pueden realizar los personajes se componen de habilidades que tienen distintas variantes, como saltos, ataques o la propia lógica de muerte del personaje.
 
-Fotogramas activos: Es el momento en donde se aplica el efecto (como el golpe, impulso, etc.).
+Las habilidades están inspiradas en los sistemas de movimiento de juegos de pelea (principalmente los juegos en 2D). En estos juegos, la gran mayoría de las acciones que puede hacer un personaje se pueden definir en 3 estados de fotogramas:
 
-Fotogramas de recuperación: Es el tiempo restante antes de que el personaje pueda volver a hacer otra acción.
+- **Fotogramas de inicio:** Indican el inicio del movimiento.
+- **Fotogramas activos:** Es el momento en donde se aplica el efecto.
+- **Fotogramas de recuperación:** El tiempo restante antes de poder volver a hacer otra acción.
 
-Sistema de Movimiento
-Tanto los personajes Jefe como Héroe pueden moverse horizontalmente y saltar. Además, son capaces de utilizar un dash (impulso hacia adelante) y un backdash (impulso hacia atrás) como forma de movimiento horizontal y defensa. Durante los frames activos de estas habilidades, se le aplica un estado de invulnerabilidad al personaje.
+---
 
-Sistema de Ataques
-Los ataques utilizan el mismo sistema de movimientos (inicio, activos y recuperación), pero tienen una lógica adicional para poder detectar si realmente afectaron al rival o si fallaron. Para esto se implementó un sistema de hitbox.
+# Sistema de Movimiento
 
-La hitbox es una colisión que no afecta la física del mundo, pero es capaz de detectar qué miembros entraron en su área.
+Ambos personajes, jefe como héroe, pueden moverse horizontalmente y saltar. Además, son capaces de utilizar un **dash** (impulso hacia adelante) y **backdash** (impulso hacia atrás) como forma de movimiento horizontal y defensa, ya que durante los fotogramas activos de estos movimientos se aplica un estado de **invulnerabilidad** al personaje.
 
-Si la hitbox detecta a un personaje (fuera del atacante), aplica el daño.
+---
 
-Dentro del movimiento, se crea una hitbox momentánea dentro de los frames activos.
+# Sistema de Ataques
 
+Los ataques utilizan el mismo sistema de movimientos, pero tienen lógica adicional para detectar si realmente afectaron al rival o si fallaron.
 
+Para esto se implementó un sistema de **hitbox**. La *hitbox* es una colisión que no afecta la física del mundo, pero es capaz de detectar qué miembros entraron en su área. Si la hitbox detecta a un personaje (fuera del atacante), aplica el daño.
 
-Mecánicas de Personaje
-Héroe
-El héroe, mucho más débil que el jefe, posee la habilidad de mejorar durante el juego. Una vez que muere, el juego se pausa y se envía a un menú donde el jugador es capaz de mejorar su poder.
+Dentro del movimiento, se crea una hitbox momentánea durante los fotogramas activos.
 
-Actualmente, puede incrementar el nivel de vida que tiene.
+![Referencia de un ataque durante sus fotogramas activos](https://github.com/user-attachments/assets/8141a779-f8b4-426a-8274-c0c19cc0f3cc)
 
-Los niveles de vida son 3 y no se puede pasar del valor máximo.
+---
 
-El jugador tiene un número fijo de vidas que puede perder antes de morir de manera definitiva.
+# Mecánicas de Personaje
 
-Cada derrota le permite mejorar un punto dentro de esta tienda.
+### Héroe
 
+El héroe, mucho más débil que el jefe, posee la habilidad de mejorar durante el juego. Una vez que muere, el juego se detiene y se envía a un menú donde el jugador es capaz de mejorar su poder.
 
+Actualmente, este puede incrementar el **nivel de vida** que tiene. Hay **3 niveles de vida** y no se puede superar el valor máximo.
 
-Jefe
-El jefe empieza con la delantera, teniendo un ataque con mucho más rango y siendo capaz de matar al héroe inicialmente. Su desventaja es su velocidad.
+El jugador tiene un **número fijo de vidas** que puede perder antes de morir de manera definitiva. Cada derrota le permite mejorar un punto dentro de esta tienda.
 
-El jefe no tiene la capacidad de elegir qué quiere mejorar.
+![Menú básico de mejoras, donde el héroe incrementa su vida y luego vuelve a la pelea](https://github.com/user-attachments/assets/39fa9c60-4555-4cfb-90fc-d58e354c2a5b)
 
-Cuando su vida baja a cierto límite, activa el "Modo Bestia".
+---
 
-El Modo Bestia ocurre cuando el jefe baja a la mitad de vida.
+### Jefe
 
-En este modo su velocidad y distancia de salto se duplican, llevándolo a un nivel de agilidad similar al héroe.
+El jefe empieza con la delantera, teniendo un **ataque con mucho más rango** y siendo capaz de matar al héroe inicialmente. Su desventaja es su **velocidad**.
 
+El jefe no tiene la capacidad de elegir qué quiere mejorar, pero cuando su vida pasa cierto límite activa el **"Modo bestia"**.
 
+El *Modo bestia* ocurre cuando el jefe baja a **la mitad de vida**. En este modo, su **velocidad** y **distancia de salto** se duplican, llevándolo a un nivel de agilidad similar al del héroe.
 
-Controles Actuales (para la versión local)
-Héroe:
-Moverse: A y D
+![Se puede saber si el jefe está en el "Modo bestia" si cambia a un color rojo](https://github.com/user-attachments/assets/f5f6eeb6-bf13-4ff7-ae3f-af970fd518c1)
 
-Salto: Espacio
+---
 
-Dash: Shift Izquierdo
+# Controles (Versión Local)
 
-Backdash: Control Izquierdo
+## Héroe
+- **Moverse:** A y D  
+- **Salto:** Espacio  
+- **Dash:** Shift izquierdo  
+- **Backdash:** Control izquierdo  
+- **Ataque:** J  
 
-Ataque: J
-
-Jefe:
-Moverse: Flecha izquierda y Flecha derecha
-
-Salto: Flecha arriba
-
-Dash: Shift Derecho
-
-Backdash: Control Derecho
-
-Ataque: M
+## Jefe
+- **Moverse:** Flecha izquierda y flecha derecha  
+- **Salto:** Flecha para arriba  
+- **Dash:** Shift derecho  
+- **Backdash:** Control derecho  
+- **Ataque:** M  
