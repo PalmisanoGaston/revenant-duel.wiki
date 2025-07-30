@@ -1,80 +1,72 @@
-# Sistema de Habilidades
+Sistema de Habilidades
+Prácticamente todas las cosas que pueden realizar los personajes se componen de habilidades que tienen distintas variantes, siendo saltos, ataques o la propia lógica de muerte del personaje. Las habilidades están inspiradas en los sistemas de movimientos de juegos de pelea (principalmente los juegos en 2D). En estos juegos, la gran mayoría de acciones que puede realizar un personaje se puede definir en 3 estados de fotogramas: inicio, activos y recuperación.
 
-- **Descripción**: Todas las acciones de los personajes se componen de habilidades con variantes (saltos, ataques, lógica de muerte, etc.).
-- **Inspiración**: Sistemas de movimientos de juegos de pelea 2D.
-- **Estados de fotogramas**:
-  - **Inicio**: Indica el comienzo del movimiento.
-  - **Activos**: Momento en que se aplica el efecto.
-  - **Recuperación**: Tiempo antes de poder actuar nuevamente.
+Fotogramas de inicio: Indican el inicio del movimiento.
 
----
+Fotogramas activos: Es el momento en donde se aplica el efecto (como el golpe, impulso, etc.).
 
-# Sistema de Movimiento
+Fotogramas de recuperación: Es el tiempo restante antes de que el personaje pueda volver a hacer otra acción.
 
-- **Personajes**: Héroe y jefe.
-- **Acciones**:
-  - Movimiento horizontal.
-  - Salto.
-  - **Dash** (impulso horizontal) y **Backdash** (impulso hacia atrás).
-    - Durante los frames activos, otorgan invulnerabilidad.
+Sistema de Movimiento
+Tanto los personajes Jefe como Héroe pueden moverse horizontalmente y saltar. Además, son capaces de utilizar un dash (impulso hacia adelante) y un backdash (impulso hacia atrás) como forma de movimiento horizontal y defensa. Durante los frames activos de estas habilidades, se le aplica un estado de invulnerabilidad al personaje.
 
----
+Sistema de Ataques
+Los ataques utilizan el mismo sistema de movimientos (inicio, activos y recuperación), pero tienen una lógica adicional para poder detectar si realmente afectaron al rival o si fallaron. Para esto se implementó un sistema de hitbox.
 
-# Sistema de Ataques
+La hitbox es una colisión que no afecta la física del mundo, pero es capaz de detectar qué miembros entraron en su área.
 
-- **Base**: Usa el mismo sistema de movimientos, con lógica adicional para detectar impacto.
-- **Hitbox**:
-  - Colisión que no afecta la física del mundo.
-  - Detecta si un personaje entra en su área.
-  - Si impacta, aplica daño al rival.
-  - Se crea momentáneamente durante los frames activos.
+Si la hitbox detecta a un personaje (fuera del atacante), aplica el daño.
 
-![Ejemplo de hitbox en frames activos](https://github.com/user-attachments/assets/8141a779-f8b4-426a-8274-c0c19cc0f3cc)
+Dentro del movimiento, se crea una hitbox momentánea dentro de los frames activos.
 
----
 
-# Mecánicas de Personaje
 
-## Héroe
-- **Características**:
-  - Más débil que el jefe.
-  - Puede mejorar tras morir.
-- **Mejoras**:
-  - Menú post-muerte para aumentar atributos (ej: nivel de vida).
-  - **Niveles de vida**: 3 (máximo).
-  - Vidas limitadas antes de perder definitivamente.
-  - Cada derrota permite mejorar un punto en la tienda.
+Mecánicas de Personaje
+Héroe
+El héroe, mucho más débil que el jefe, posee la habilidad de mejorar durante el juego. Una vez que muere, el juego se pausa y se envía a un menú donde el jugador es capaz de mejorar su poder.
 
-![Menú de mejoras](https://github.com/user-attachments/assets/39fa9c60-4555-4cfb-90fc-d58e354c2a5b)
+Actualmente, puede incrementar el nivel de vida que tiene.
 
-## Jefe
-- **Ventajas**:
-  - Mayor rango de ataque.
-  - Puede matar al héroe fácilmente al inicio.
-- **Desventaja**: Menor velocidad.
-- **Modo Bestia**:
-  - Se activa al llegar al 50% de vida.
-  - **Efectos**:
-    - Velocidad y distancia de salto se duplican.
-    - Agilidad similar al héroe.
-  - **Indicador**: Cambia a color rojo.
+Los niveles de vida son 3 y no se puede pasar del valor máximo.
 
-![Jefe en Modo Bestia](https://github.com/user-attachments/assets/f5f6eeb6-bf13-4ff7-ae3f-af970fd518c1)
+El jugador tiene un número fijo de vidas que puede perder antes de morir de manera definitiva.
 
----
+Cada derrota le permite mejorar un punto dentro de esta tienda.
 
-# Controles (Versión Local)
 
-## Héroe
-- **Moverse**: `A` (izquierda) / `D` (derecha).
-- **Salto**: `Espacio`.
-- **Dash**: `Shift izquierdo`.
-- **Backdash**: `Control izquierdo`.
-- **Ataque**: `J`.
 
-## Jefe
-- **Moverse**: `Flecha izquierda` / `Flecha derecha`.
-- **Salto**: `Flecha arriba`.
-- **Dash**: `Shift derecho`.
-- **Backdash**: `Control derecho`.
-- **Ataque**: `M`.
+Jefe
+El jefe empieza con la delantera, teniendo un ataque con mucho más rango y siendo capaz de matar al héroe inicialmente. Su desventaja es su velocidad.
+
+El jefe no tiene la capacidad de elegir qué quiere mejorar.
+
+Cuando su vida baja a cierto límite, activa el "Modo Bestia".
+
+El Modo Bestia ocurre cuando el jefe baja a la mitad de vida.
+
+En este modo su velocidad y distancia de salto se duplican, llevándolo a un nivel de agilidad similar al héroe.
+
+
+
+Controles Actuales (para la versión local)
+Héroe:
+Moverse: A y D
+
+Salto: Espacio
+
+Dash: Shift Izquierdo
+
+Backdash: Control Izquierdo
+
+Ataque: J
+
+Jefe:
+Moverse: Flecha izquierda y Flecha derecha
+
+Salto: Flecha arriba
+
+Dash: Shift Derecho
+
+Backdash: Control Derecho
+
+Ataque: M
